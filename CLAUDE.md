@@ -17,6 +17,30 @@ The repository is nearly empty for now. Update this list as files are added.
 2. Users can toggle between a light and a dark theme. The default is the light theme.
 3. Text must stay easy to read, with good contrast, in both the light and the dark theme.
 
+## Feature Plan
+
+A web portal where students try out small electronics tools.
+
+### Portal structure
+
+- **Homepage** (`index.html`): a short welcome and one card per tool.
+- **Opening a tool:** clicking a card opens that tool's own page.
+- **Getting back:** every tool page has a link to the homepage at the top.
+- **Adding a tool later:** create a folder for it in `tools/`, then add its card to the homepage.
+
+### Phases
+
+**Phase 1: the portal plus its first tool**
+- Homepage, light/dark theme button, and one tool: resistor color codes.
+- In: the band colors of a 4-band or 5-band resistor.
+- Out: its resistance, tolerance, and lowest and highest value, with a drawing and the steps explained simply.
+
+**Phase 2: more tools** (not decided yet)
+- Add electronics tools one at a time. Ask which one before starting.
+
+**Phase 3: finding tools easily** (only if needed)
+- Once there are many tools, group them by topic or add a search box to the homepage.
+
 ## Rules for Claude
 
 - Explain technical terms in plain language.
