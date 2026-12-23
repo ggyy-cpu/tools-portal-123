@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resistor color codes | Electronics Tools</title>
+  <meta name="description" content="Pick the colors of a resistor's bands and see its resistance and tolerance.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../js/theme.js"></script>
+  <script src="tool.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../index.html">← All tools</a>
+    <button type="button" class="theme-button" id="theme-button" hidden></button>
+  </header>
+
+  <main>
+    <h1>Resistor color codes</h1>
+    <p>
+      A resistor is a small part that limits how much electric current can flow.
+      Its colored bands tell you its resistance, measured in ohms (Ω).
+    </p>
+    <noscript><p>This tool needs JavaScript, which is turned off in your browser.</p></noscript>
+
+    <div class="tool-layout">
+      <form id="resistor-form" autocomplete="off">
+        <h2>Pick the band colors</h2>
+        <fieldset class="band-count">
+          <legend>Number of bands</legend>
+          <label><input type="radio" name="band-count" value="4" checked> 4 bands</label>
+          <label><input type="radio" name="band-count" value="5"> 5 bands</label>
+        </fieldset>
+
+        <p>
+          Read from left to right, with the tolerance band on the right.
+          It is often gold or silver, or set a little apart from the others.
+        </p>
+
+        <!-- tool.js fills in the band numbers and the colors. -->
+        <div class="bands">
+          <div class="band">
+            <label for="digit1">Band <span class="band-number"></span>: 1st digit</label>
+            <select id="digit1"></select>
+          </div>
+          <div class="band">
+            <label for="digit2">Band <span class="band-number"></span>: 2nd digit</label>
+            <select id="digit2"></select>
+          </div>
+          <div class="band">
+            <label for="digit3">Band <span class="band-number"></span>: 3rd digit</label>
+            <select id="digit3"></select>
+          </div>
+          <div class="band">
+            <label for="multiplier">Band <span class="band-number"></span>: multiplier</label>
+            <select id="multiplier"></select>
+          </div>
+          <div class="band">
+            <label for="tolerance">Band <span class="band-number"></span>: tolerance</label>
+            <select id="tolerance"></select>
+          </div>
+        </div>
+      </form>
+
+      <section>
+        <h2>Result</h2>
+        <svg id="drawing" class="drawing" viewBox="0 0 400 120" role="img">
+          <line class="wire" x1="0" y1="60" x2="400" y2="60"></line>
+          <rect class="body" x="70" y="20" width="260" height="80" rx="20"></rect>
+          <g id="drawing-bands"></g>
+        </svg>
+        <div role="status">
+          <p class="value" id="value"></p>
+          <p id="range"></p>
+        </div>
+      </section>
+    </div>
+
+    <h2>How it works</h2>
+    <ol>
+      <li id="step-digits"></li>
+      <li id="step-multiplier"></li>
+      <li id="step-tolerance"></li>
+    </ol>
+  </main>
+</body>
+</html>

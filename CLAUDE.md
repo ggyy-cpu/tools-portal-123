@@ -14,7 +14,7 @@ Update this list as files are added.
 - `css/style.css`: styles and theme colors shared by every page
 - `js/theme.js`: the light/dark theme button, used by every page
 - `tools/`: one folder per tool, each with its own `index.html`
-  - `tool-1/`: placeholder page, "Tool 1 — coming soon"
+  - `resistor-color-code/`: the first tool, with its own `style.css` and `tool.js`
 
 ## Key Requirements
 
@@ -37,7 +37,7 @@ A web portal where students try out small electronics tools.
 
 **Phase 1: the portal plus its first tool**
 - [x] Portal: homepage, light/dark theme button, and a placeholder tool card that opens and closes.
-- [ ] First tool: resistor color codes, replacing the placeholder.
+- [x] First tool: resistor color codes, replacing the placeholder.
   - In: the band colors of a 4-band or 5-band resistor.
   - Out: its resistance, tolerance, and lowest and highest value, with a drawing and the steps explained simply.
 
