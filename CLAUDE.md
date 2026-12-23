@@ -7,9 +7,14 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this list as files are added.
+Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
+- `index.html`: the homepage, with one card per tool
+- `css/style.css`: styles and theme colors shared by every page
+- `js/theme.js`: the light/dark theme button, used by every page
+- `tools/`: one folder per tool, each with its own `index.html`
+  - `tool-1/`: placeholder page, "Tool 1 — coming soon"
 
 ## Key Requirements
 
@@ -31,9 +36,10 @@ A web portal where students try out small electronics tools.
 ### Phases
 
 **Phase 1: the portal plus its first tool**
-- Homepage, light/dark theme button, and one tool: resistor color codes.
-- In: the band colors of a 4-band or 5-band resistor.
-- Out: its resistance, tolerance, and lowest and highest value, with a drawing and the steps explained simply.
+- [x] Portal: homepage, light/dark theme button, and a placeholder tool card that opens and closes.
+- [ ] First tool: resistor color codes, replacing the placeholder.
+  - In: the band colors of a 4-band or 5-band resistor.
+  - Out: its resistance, tolerance, and lowest and highest value, with a drawing and the steps explained simply.
 
 **Phase 2: more tools** (not decided yet)
 - Add electronics tools one at a time. Ask which one before starting.

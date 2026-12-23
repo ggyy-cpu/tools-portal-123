@@ -1,0 +1,97 @@
+/* Shared by every page. Simple and neutral until a visual design is chosen. */
+
+/* Theme colors: light is the default, dark replaces it when chosen. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f4f4f4;
+  --text: #1f1f1f;
+  --border: #767676;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1a1a1a;
+  --surface: #2a2a2a;
+  --text: #f0f0f0;
+  --border: #8c8c8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.site-header,
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.site-name {
+  font-weight: bold;
+}
+
+.back-link {
+  padding: 0.625rem 0;
+}
+
+.theme-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* As many equal columns as fit: one on phones, more on wider screens. */
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-card {
+  display: block;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+}
+
+.tool-card:hover,
+.theme-button:hover {
+  border-color: var(--text);
+}
