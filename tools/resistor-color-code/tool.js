@@ -50,10 +50,11 @@ function formatNumber(number) {
 }
 
 // Uses the usual short units: 4700 becomes "4.7 kΩ".
+// \u00a0 is a space that keeps the number and its unit on the same line.
 function formatOhms(ohms) {
   const units = [[1e9, "GΩ"], [1e6, "MΩ"], [1e3, "kΩ"]];
   const [size, name] = units.find(([unitSize]) => ohms >= unitSize) || [1, "Ω"];
-  return `${formatNumber(tidy(ohms / size))} ${name}`;
+  return `${formatNumber(tidy(ohms / size))}\u00a0${name}`;
 }
 
 // ---- Page ----
@@ -106,6 +107,9 @@ function update() {
   form.querySelectorAll(".band:not([hidden]) .band-number").forEach((span, index) => {
     span.textContent = index + 1;
   });
+  for (const select of Object.values(selects)) {
+    select.closest(".band").querySelector(".swatch").style.background = COLORS[select.value].fill;
+  }
 
   const digitColors = [selects.digit1.value, selects.digit2.value];
   if (hasFiveBands) digitColors.push(selects.digit3.value);
@@ -123,11 +127,11 @@ function update() {
   const digitList = digitColors.map((color) => `${color} is ${COLORS[color].digit}`).join(", ");
   setText("step-digits", `Read the digits: ${digitList}. Together they make ${result.digits}.`);
 
-  const plainOhms = `${formatNumber(result.ohms)} Ω`;
+  const plainOhms = `${formatNumber(result.ohms)}\u00a0Ω`;
   const sameAs = plainOhms === value ? "" : `, which is the same as ${value}`;
   setText("step-multiplier",
     `Use the multiplier, the number you multiply the digits by: ${multiplierColor} is ` +
-    `×${formatNumber(result.multiplier)}. So ${result.digits} × ` +
+    `×${formatNumber(result.multiplier)}. So ${result.digits}\u00a0×\u00a0` +
     `${formatNumber(result.multiplier)} = ${plainOhms}${sameAs}.`);
 
   setText("step-tolerance",

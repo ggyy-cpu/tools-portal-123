@@ -1,60 +1,55 @@
 /* Only for the resistor color code tool. Shared styles are in css/style.css. */
 
-.tool-layout {
+.intro {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+}
+
+.result {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  gap: 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  align-items: center;
+  gap: 1.5rem 3rem;
+  margin-top: 2.25rem;
+  padding: 2rem;
+  background: var(--resistor-blue);
+  color: var(--on-resistor-blue);
 }
 
-.band-count {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin: 0;
-  padding: 0.25rem 1rem;
-  border: 1px solid var(--border);
+.result h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0;
 }
 
-.band-count label {
-  padding: 0.625rem 0;
+.result p {
+  margin: 0.75rem 0 0;
 }
 
-.bands {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-  gap: 1rem;
+.result .value {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.band label {
-  display: block;
-}
-
-.band select {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-}
-
+/* The drawing looks the same in both themes. */
 .drawing {
   display: block;
   width: 100%;
-  max-width: 25rem;
 }
 
 .wire {
-  stroke: var(--border);
+  stroke: #4a5a66;
   stroke-width: 6;
 }
 
-/* The resistor itself looks the same in both themes. */
 .body {
   fill: #e8d8b4;
-  stroke: var(--border);
+  stroke: #5b5238;
   stroke-width: 2;
 }
 
@@ -63,8 +58,104 @@
   stroke-width: 1;
 }
 
-.value {
-  margin: 1rem 0 0;
-  font-size: 1.75rem;
-  font-weight: bold;
+form,
+.steps-section {
+  margin-top: 3rem;
+}
+
+.band-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 3rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.band-options p {
+  flex: 1 1 18rem;
+  max-width: 39rem;
+  margin: 0;
+}
+
+.band-count {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.band-count legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.band-count label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-right: 1.5rem;
+}
+
+.band-count input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.bands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11.25rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.band {
+  padding: 0 1rem 1rem;
+  background: var(--surface);
+}
+
+/* Shows the chosen color. The outline keeps black and white visible. */
+.swatch {
+  height: 1.25rem;
+  margin: 0 -1rem 1rem;
+  border: 1px solid var(--border);
+}
+
+.band label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.band select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.625rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.05;
 }

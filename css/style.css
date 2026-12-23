@@ -1,20 +1,40 @@
-/* Shared by every page. Simple and neutral until a visual design is chosen. */
+/* Shared by every page. The visual design is called "Color bands". */
+
+@font-face {
+  font-family: Archivo;
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
 
 /* Theme colors: light is the default, dark replaces it when chosen. */
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --surface: #f4f4f4;
-  --text: #1f1f1f;
-  --border: #767676;
+  --surface: #eef1f5;
+  --text: #15171c;
+  --border: #737985;
+  --accent: #1b49c9;
+
+  /* Same in both themes. */
+  --resistor-blue: #a9d2e6;
+  --on-resistor-blue: #15171c;
+  --band-black: #000000;
+  --band-brown: #7a4419;
+  --band-red: #d32020;
+  --band-yellow: #ffe600;
+  --band-violet: #8436b5;
+  --band-gold: #b8902f;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1a1a1a;
-  --surface: #2a2a2a;
-  --text: #f0f0f0;
-  --border: #8c8c8c;
+  --background: #14161b;
+  --surface: #23262e;
+  --text: #f4f5f7;
+  --border: #8b919e;
+  --accent: #a9c0ff;
 }
 
 * {
@@ -25,24 +45,55 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
+h1,
+h2,
+h3,
+.site-name {
+  font-weight: 800;
+  font-stretch: 125%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+}
+
+h2 {
+  font-size: 1.875rem;
+}
+
 a {
-  color: inherit;
+  color: var(--accent);
+  text-underline-offset: 0.25em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
+/* Keeps the header and page content lined up, and not too wide to read. */
 .site-header,
-main {
-  max-width: 64rem;
+.content {
+  max-width: 70rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+.content {
+  padding-bottom: 4.5rem;
 }
 
 .site-header {
@@ -50,34 +101,103 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.5rem;
 }
 
 .site-name {
-  font-weight: bold;
+  font-size: 1.25rem;
 }
 
 .back-link {
-  padding: 0.625rem 0;
+  padding: 0.5rem 0;
+  font-weight: 600;
 }
 
 .theme-button {
   min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
-  background: var(--surface);
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--text);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.theme-button:hover {
+  background: var(--text);
+  color: var(--background);
+}
+
+/* Homepage welcome: a close-up of a resistor. */
+.hero {
+  display: grid;
+  background: var(--resistor-blue);
+  color: var(--on-resistor-blue);
+}
+
+.hero-text {
+  padding: 3rem 1.5rem 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.25rem);
+}
+
+.hero p {
+  max-width: 25rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.hero-bands {
+  display: flex;
+  height: 7rem;
+  padding: 0 1.5rem;
+}
+
+.hero-bands span {
+  width: 13.4%;
+  margin-left: 5.9%;
+}
+
+.hero-bands span:first-child {
+  margin-left: 0;
+}
+
+/* The last band, the tolerance, sits a little apart. */
+.hero-bands span:last-child {
+  margin-left: 15.1%;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: 1fr min(42%, 34rem);
+  }
+
+  .hero-text {
+    /* Lines the text up with the header above it. */
+    padding: 4.5rem 1.5rem 4.5rem max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
+  }
+
+  .hero-bands {
+    height: auto;
+    padding: 0 4.5rem 0 0;
+  }
+}
+
+.tools {
+  padding-top: 3.5rem;
 }
 
 /* As many equal columns as fit: one on phones, more on wider screens. */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-  gap: 1rem;
-  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -85,13 +205,44 @@ main {
 .tool-card {
   display: block;
   height: 100%;
-  padding: 1.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
   background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
 }
 
-.tool-card:hover,
-.theme-button:hover {
-  border-color: var(--text);
+.card-bands {
+  display: flex;
+  height: 1.75rem;
 }
+
+.card-bands span {
+  flex: 1;
+}
+
+.card-text {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.tool-card h3 {
+  color: var(--accent);
+  font-size: 1.625rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.tool-card:hover h3 {
+  text-decoration-thickness: 4px;
+}
+
+.tool-card p {
+  margin: 0.875rem 0 0;
+}
+
+/* Band colors, for the decorative stripes. */
+.band-black { background: var(--band-black); }
+.band-brown { background: var(--band-brown); }
+.band-red { background: var(--band-red); }
+.band-yellow { background: var(--band-yellow); }
+.band-violet { background: var(--band-violet); }
+.band-gold { background: var(--band-gold); }

@@ -11,7 +11,8 @@ Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
 - `index.html`: the homepage, with one card per tool
-- `css/style.css`: styles and theme colors shared by every page
+- `css/style.css`: styles and theme colors shared by every page (the "Color bands" design)
+- `fonts/`: the Archivo font and its license
 - `js/theme.js`: the light/dark theme button, used by every page
 - `tools/`: one folder per tool, each with its own `index.html`
   - `resistor-color-code/`: the first tool, with its own `style.css` and `tool.js`
