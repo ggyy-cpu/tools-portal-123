@@ -53,3 +53,4 @@ A web portal where students try out small electronics tools.
 - Explain technical terms in plain language.
 - Ask before making big changes.
 - Ask rather than guess when something is unclear.
+- When a `.css` or `.js` file changes, raise the number after `?v=` in every page that links to it. Otherwise browsers may keep using their old saved copy.
